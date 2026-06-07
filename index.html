@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paulo de Tarso Fortunato Filho - Produtor Rural</title>
+    <!-- Bootstrap 5 + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #2b5e2b;
+            --secondary-green: #4c8b4c;
+            --accent-gold: #c6a43b;
+            --light-bg: #f8f5e9;
+            --dark-text: #2c3e2f;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            scroll-behavior: smooth;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #1e3a1e 0%, var(--primary-green) 100%);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .navbar-brand, .nav-link {
+            color: #fff !important;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .nav-link:hover {
+            color: var(--accent-gold) !important;
+            transform: translateY(-2px);
+        }
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center 40%;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-top: 56px;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .section-title {
+            border-left: 6px solid var(--accent-gold);
+            padding-left: 20px;
+            margin-bottom: 40px;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+        .card-company {
+            background: white;
+            border-radius: 20px;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        .card-company:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+        .info-icon {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-right: 15px;
+        }
+        .info-row {
+            background-color: #fff;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: 0.2s;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+        }
+        .info-row:hover {
+            background-color: #fef9e6;
+        }
+        .badge-success {
+            background-color: #2b5e2b;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        footer {
+            background-color: #1e3a1e;
+            color: #ddd;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+        .btn-gold {
+            background-color: var(--accent-gold);
+            color: #1e3a1e;
+            font-weight: 600;
+            border-radius: 40px;
+            padding: 10px 28px;
+            transition: 0.3s;
+        }
+        .btn-gold:hover {
+            background-color: #b68b2c;
+            color: white;
+            transform: scale(1.02);
+        }
+        .frase {
+            font-style: italic;
+            font-size: 1.25rem;
+            background: #e9f0e3;
+            border-radius: 60px;
+            padding: 15px 30px;
+            text-align: center;
+            color: #1e4620;
+            font-weight: 500;
+        }
+        .artigo-card {
+            border-left: 4px solid var(--accent-gold);
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            height: 100%;
+            transition: 0.2s;
+        }
+        .decore-item {
+            text-align: center;
+            background: white;
+            border-radius: 32px;
+            padding: 1.2rem;
+            transition: 0.2s;
+        }
+        .decore-item i {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 12px;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar Bootstrap -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="bi bi-tree-fill me-2"></i>Paulo de Tarso Fortunato
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="#home">Início</a></li>
+                <li class="nav-item"><a class="nav-link" href="#empresa">Empresa</a></li>
+                <li class="nav-item"><a class="nav-link" href="#artigos">Artigos</a></li>
+                <li class="nav-item"><a class="nav-link" href="#decoracoes">Decorações</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="container">
+        <h1><i class="bi bi-flower1"></i> Tradição & Sustentabilidade</h1>
+        <p>Produtor Rural com mais de 18 anos de dedicação à terra, qualidade e inovação no campo.</p>
+        <a href="#empresa" class="btn btn-gold mt-3"><i class="bi bi-building"></i> Conheça nossa história</a>
+    </div>
+</section>
+
+<!-- Frase em destaque -->
+<div class="container mt-5">
+    <div class="frase">
+        <i class="bi bi-quote"></i> “Cuidar da terra é plantar futuro, colher vida e preservar a essência do campo.” 
+        <i class="bi bi-quote"></i>
+    </div>
+</div>
+
+<!-- Seção Empresa / Informações Legais -->
+<section id="empresa" class="container my-5 pt-4">
+    <div class="section-title">
+        <h2><i class="bi bi-buildings-fill me-2"></i> Dados da Empresa</h2>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card-company p-4 h-100">
+                <h4><i class="bi bi-info-circle-fill text-success me-2"></i> Identificação</h4>
+                <div class="info-row d-flex align-items-start">
+                    <i class="bi bi-card-text info-icon"></i>
+                    <div><strong>Razão Social:</strong> Paulo de Tarso Fortunato Filho</div>
+                </div>
+                <div class="info-row d-flex align-items-start">
+                    <i class="bi bi-upc-scan info-icon"></i>
+                    <div><strong>CNPJ:</strong> 07.927.465/0006-46 <span class="text-muted ms-2">(07927465000646)</span></div>
+                </div>
+                <div class="info-row d-flex align-items-start">
+                    <i class="bi bi-clipboard-data info-icon"></i>
+                    <div><strong>Inscrição Estadual (SP):</strong> 201.083.649.110</div>
+                </div>
+                <div class="info-row d-flex align-items-start">
+                    <i class="bi bi-calendar-event info-icon"></i>
+                    <div><strong>Data de Abertura:</strong> 02/05/2006 · <span class="badge bg-success bg-opacity-25 text-dark">20 anos, 1 mês e 5 dias</span></div>
+                </div>
+                <div class="info-row d-flex align-items-start">
+                    <i class="bi bi-diagram-3 info-icon"></i>
+                    <div><strong>Natureza Jurídica:</strong> Produtor Rural (Pessoa Física)</div>
+                </div>
+                <div class="info-row d-flex align-items-start">
+                    <i class="bi bi-bar-chart-line info-icon"></i>
+                    <div><strong>Porte:</strong> Sem Enquadramento | <strong>MEI:</strong> Não | <strong>Simples Nacional:</strong> Não</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card-company p-4 h-100">
+                <h4><i class="bi bi-geo-alt-fill text-success me-2"></i> Localização & Contato</h4>
+                <div class="info-row d-flex align-items-start">
+                    <i class="bi bi-pin-map-fill info-icon"></i>
+                    <div><strong>Logradouro:</strong> Fazenda Iguatemi, S/N - Bairro Mil Alqueires<br> CEP: 17250-000 - Bariri, São Paulo</div>
+                </div>
+                <div class="info-row d-flex align-items-start">
+                    <i class="bi bi-telephone-forward info-icon"></i>
+                    <div><strong>Telefones:</strong> <a href="tel:+141436621414" class="text-decoration-none">(14) 3662-1414</a> | <a href="tel:+14143662856" class="text-decoration-none">(14) 3662-2856</a></div>
+                </div>
+                <div class="info-row d-flex align-items-start">
+                    <i class="bi bi-envelope-paper info-icon"></i>
+                    <div><strong>E-mail:</strong> <a href="mailto:mf.contabil@acib.com.br">mf.contabil@acib.com.br</a></div>
+                </div>
+                <div class="info-row d-flex align-items-start">
+                    <i class="bi bi-check-circle-fill info-icon text-success"></i>
+                    <div><strong>Situação Cadastral:</strong> ATIVA <span class="ms-2 badge-success"><i class="bi bi-shield-check"></i> Desde 02/05/2006</span></div>
+                </div>
+                <div class="info-row d-flex align-items-start">
+                    <i class="bi bi-building info-icon"></i>
+                    <div><strong>Tipo:</strong> Filial | <strong>Produtor Rural</strong> com atuação sustentável</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col-12 text-center">
+            <div class="p-3 bg-white rounded-4 shadow-sm">
+                <i class="bi bi-trophy-fill text-warning fs-3"></i> <strong class="fs-5">+18 anos cultivando excelência</strong> — compromisso com a qualidade e inovação rural.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Seção Artigos (Conteúdo Rural) -->
+<section id="artigos" class="container my-5 pt-3">
+    <div class="section-title">
+        <h2><i class="bi bi-newspaper me-2"></i> Artigos & Conhecimento Rural</h2>
+        <p class="text-muted">Dicas, tendências e boas práticas do agronegócio sustentável</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+            <div class="artigo-card">
+                <i class="bi bi-droplet fs-1" style="color: var(--primary-green);"></i>
+                <h5 class="mt-2">Gestão Hídrica na Fazenda</h5>
+                <p class="text-muted">Aproveitamento eficiente da água e captação de chuva aumentam a produtividade em até 30% nas propriedades rurais.</p>
+                <a href="#" class="text-decoration-none fw-bold" style="color: var(--accent-gold);">Ler mais →</a>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="artigo-card">
+                <i class="bi bi-tree fs-1" style="color: var(--primary-green);"></i>
+                <h5 class="mt-2">Agricultura Regenerativa</h5>
+                <p class="text-muted">Práticas que restauram o solo, sequestram carbono e trazem resiliência para o campo. Conheça os benefícios.</p>
+                <a href="#" class="text-decoration-none fw-bold" style="color: var(--accent-gold);">Ler mais →</a>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="artigo-card">
+                <i class="bi bi-robot fs-1" style="color: var(--primary-green);"></i>
+                <h5 class="mt-2">Tecnologia no Agronegócio</h5>
+                <p class="text-muted">Drones, sensores e softwares de gestão: como a inovação aumenta a rentabilidade e reduz custos.</p>
+                <a href="#" class="text-decoration-none fw-bold" style="color: var(--accent-gold);">Ler mais →</a>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="artigo-card">
+                <i class="bi bi-flower2 fs-1" style="color: var(--primary-green);"></i>
+                <h5 class="mt-2">Policultivo e Biodiversidade</h5>
+                <p class="text-muted">O equilíbrio entre culturas e preservação ambiental gera colheitas mais saudáveis e solo fértil.</p>
+                <a href="#" class="text-decoration-none fw-bold" style="color: var(--accent-gold);">Ler mais →</a>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="artigo-card">
+                <i class="bi bi-cash-stack fs-1" style="color: var(--primary-green);"></i>
+                <h5 class="mt-2">Planejamento Financeiro Rural</h5>
+                <p class="text-muted">Dicas para otimizar custos, controlar safras e garantir a saúde financeira da propriedade.</p>
+                <a href="#" class="text-decoration-none fw-bold" style="color: var(--accent-gold);">Ler mais →</a>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="artigo-card">
+                <i class="bi bi-globe2 fs-1" style="color: var(--primary-green);"></i>
+                <h5 class="mt-2">Certificações Sustentáveis</h5>
+                <p class="text-muted">Selos verdes e rastreabilidade agregam valor ao produto e abrem mercados exigentes.</p>
+                <a href="#" class="text-decoration-none fw-bold" style="color: var(--accent-gold);">Ler mais →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Seção Decorações (dicas e elementos visuais rurais) -->
+<section id="decoracoes" class="container my-5 pt-3">
+    <div class="section-title">
+        <h2><i class="bi bi-brush me-2"></i> Decorações & Inspirações Rurais</h2>
+        <p class="text-muted">Ideias para ambientes rústicos, charmosos e funcionais no campo ou na cidade</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="decore-item">
+                <i class="bi bi-house-heart"></i>
+                <h5>Varandas Acolhedoras</h5>
+                <p class="small">Use móveis de madeira de demolição, almofadas xadrez e plantas penduradas.</p>
+                <span class="badge bg-secondary bg-opacity-25 text-dark">#RusticoChique</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="decore-item">
+                <i class="bi bi-basket2-fill"></i>
+                <h5>Cestaria e Fibras Naturais</h5>
+                <p class="small">Cestos de palha, sisal e juta trazem aconchego e organização sustentável.</p>
+                <span class="badge bg-secondary bg-opacity-25 text-dark">#Artesanal</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="decore-item">
+                <i class="bi bi-flower3"></i>
+                <h5>Arranjos com Flores do Campo</h5>
+                <p class="small">Girassóis, lavandas e margaridas em vasos rústicos encantam qualquer espaço.</p>
+                <span class="badge bg-secondary bg-opacity-25 text-dark">#VidaNoCampo</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="decore-item">
+                <i class="bi bi-lamp-fill"></i>
+                <h5>Iluminação Suave</h5>
+                <p class="small">Luminárias de corda e fitas de LED quente criam clima acolhedor noturno.</p>
+                <span class="badge bg-secondary bg-opacity-25 text-dark">#AmbienteAconchegante</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="decore-item">
+                <i class="bi bi-palette2"></i>
+                <h5>Cores da Terra</h5>
+                <p class="small">Terracota, verde musgo e bege claro transmitem calma e conexão com a natureza.</p>
+                <span class="badge bg-secondary bg-opacity-25 text-dark">#TonsNaturais</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="decore-item">
+                <i class="bi bi-tools"></i>
+                <h5>Reaproveitamento Criativo</h5>
+                <p class="small">Escadas de madeira como prateleiras, pneus coloridos como vasos, muito estilo.</p>
+                <span class="badge bg-secondary bg-opacity-25 text-dark">#Upcycling</span>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-5">
+        <div class="col-12 text-center">
+            <div class="frase" style="background: #e2dccd;">
+                <i class="bi bi-star-fill text-warning"></i> “Decoração sustentável é aquela que respeita a essência rural e transforma cada cantinho com propósito.”
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Seção CTA / Frase final e mapa informal -->
+<section class="container my-5">
+    <div class="row align-items-center bg-white rounded-5 shadow p-4">
+        <div class="col-md-8">
+            <h3><i class="bi bi-geo-alt-fill text-success"></i> Nossa Localização</h3>
+            <p class="mb-2"><strong>Fazenda Iguatemi, S/N - Mil Alqueires</strong><br>Bariri - SP, CEP 17250-000<br>Região privilegiada para agricultura e pecuária sustentável.</p>
+            <div class="d-flex flex-wrap gap-3 mt-3">
+                <span><i class="bi bi-telephone-fill"></i> (14) 3662-1414</span>
+                <span><i class="bi bi-envelope-fill"></i> mf.contabil@acib.com.br</span>
+                <span><i class="bi bi-clock-history"></i> Atendimento: Seg-Sex 8h às 17h</span>
+            </div>
+        </div>
+        <div class="col-md-4 text-center">
+            <i class="bi bi-map-fill" style="font-size: 5rem; color: var(--primary-green);"></i>
+            <p class="mt-2 small">Bariri - SP, interior paulista</p>
+            <a href="https://maps.google.com/?q=Bariri+SP+Fazenda+Iguatemi" target="_blank" class="btn btn-outline-success btn-sm rounded-pill">Ver rota <i class="bi bi-arrow-right-short"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- Rodapé completo com informações legais e ícones -->
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5 mb-4">
+                <h5><i class="bi bi-tree-fill me-1"></i> Paulo de Tarso Fortunato Filho</h5>
+                <p>Produtor Rural desde 2006, compromisso com a terra, produção ética e desenvolvimento rural sustentável. Filial ativa no estado de São Paulo.</p>
+                <div>
+                    <i class="bi bi-cnpj me-1"></i> CNPJ: 07.927.465/0006-46<br>
+                    <i class="bi bi-card-checklist"></i> IE: 201.083.649.110
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5><i class="bi bi-chat-dots-fill"></i> Links Rápidos</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#home" class="text-decoration-none text-light-emphasis">Início</a></li>
+                    <li><a href="#empresa" class="text-decoration-none text-light-emphasis">Dados da Empresa</a></li>
+                    <li><a href="#artigos" class="text-decoration-none text-light-emphasis">Artigos Rurais</a></li>
+                    <li><a href="#decoracoes" class="text-decoration-none text-light-emphasis">Decorações & Dicas</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h5><i class="bi bi-headset"></i> Contato Direto</h5>
+                <p><i class="bi bi-whatsapp"></i> (14) 3662-1414<br>
+                <i class="bi bi-envelope"></i> mf.contabil@acib.com.br<br>
+                <i class="bi bi-geo-alt"></i> Fazenda Iguatemi, S/N - Bariri/SP</p>
+                <div class="mt-2">
+                    <i class="bi bi-facebook me-2 fs-5"></i>
+                    <i class="bi bi-instagram me-2 fs-5"></i>
+                    <i class="bi bi-linkedin fs-5"></i>
+                </div>
+            </div>
+        </div>
+        <hr class="bg-light">
+        <div class="text-center small">
+            © 2026 Paulo de Tarso Fortunato Filho - Produtor Rural | Situação Cadastral Ativa | Todos os direitos reservados.<br>
+            Site informativo com dados oficiais da empresa. Missão: Valorizar o campo e compartilhar conhecimento.
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
